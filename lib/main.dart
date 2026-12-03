@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:vibo_app/core/storage/cache_helper.dart';
 
-void main() {
+
+void main() async {
+  await CacheHelper.init();
   runApp(const MyApp());
 }
 
