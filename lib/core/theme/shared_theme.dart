@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../constant/app_text_styles.dart';
+import '../constants/app_text_styles.dart';
 
 
 ThemeData buildThemeData({

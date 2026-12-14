@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../constant/app_colors.dart';
+import '../constants/app_colors.dart';
 import 'shared_theme.dart';
 
 final darkTheme = buildThemeData(
