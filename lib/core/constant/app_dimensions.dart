@@ -16,6 +16,17 @@ abstract class AppIconSize {
   static const double standard = 24.0;
 }
 
+abstract class AppFontSize {
+  AppFontSize._();
+
+  static const double size12 = 12;
+  static const double size14 = 14;
+  static const double size16 = 16;
+  static const double size18 = 18;
+  static const double size20 = 20;
+  static const double size24 = 24;
+}
+
 abstract class AppRadius {
   AppRadius._();
   static const double sm = 8.0;
