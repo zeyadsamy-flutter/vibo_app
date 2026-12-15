@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../constants/app_colors.dart';
-import 'shared_theme.dart';
+import 'package:vibo_app/core/constants/app_colors.dart';
+import 'package:vibo_app/core/theme/shared_theme.dart';
 
 final darkTheme = buildThemeData(
   scaffoldBackgroundColor: AppColors.darkBackground,

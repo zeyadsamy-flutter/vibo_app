@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../constants/app_text_styles.dart';
+import 'package:vibo_app/core/constants/app_text_styles.dart';
 
 
 ThemeData buildThemeData({

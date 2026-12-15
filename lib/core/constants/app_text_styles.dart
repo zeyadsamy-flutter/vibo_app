@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import 'app_dimensions.dart';
+import 'package:vibo_app/core/constants/app_dimensions.dart';
 
 abstract class AppTextStyles {
   AppTextStyles._();
