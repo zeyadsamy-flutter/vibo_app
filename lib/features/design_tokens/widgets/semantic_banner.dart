@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vipo_app/core/constants/app_dimensions.dart';
+import 'package:vibo_app/core/constants/app_dimensions.dart';
 
 class SemanticItem {
   final String title;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:vipo_app/core/theme/dark_theme.dart';
-import 'package:vipo_app/core/theme/light_theme.dart';
-import 'package:vipo_app/features/design_tokens/screens/design_token_preview_screen.dart';
+import 'package:vibo_app/core/theme/dark_theme.dart';
+import 'package:vibo_app/core/theme/light_theme.dart';
+import 'package:vibo_app/features/design_tokens/screens/design_token_preview_screen.dart';
 
 class ViboApp extends StatefulWidget {
   const ViboApp({super.key});

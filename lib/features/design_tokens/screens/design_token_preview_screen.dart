@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:vipo_app/core/constants/app_dimensions.dart';
-import 'package:vipo_app/features/design_tokens/widgets/color_tokens_section.dart';
-import 'package:vipo_app/features/design_tokens/widgets/components_preview_section.dart';
-import 'package:vipo_app/features/design_tokens/widgets/dimensions_tokens_section.dart';
-import 'package:vipo_app/features/design_tokens/widgets/semantic_tokens_section.dart';
-import 'package:vipo_app/features/design_tokens/widgets/typography_tokens_section.dart';
+import 'package:vibo_app/core/constants/app_dimensions.dart';
+import 'package:vibo_app/features/design_tokens/widgets/color_tokens_section.dart';
+import 'package:vibo_app/features/design_tokens/widgets/components_preview_section.dart';
+import 'package:vibo_app/features/design_tokens/widgets/dimensions_tokens_section.dart';
+import 'package:vibo_app/features/design_tokens/widgets/semantic_tokens_section.dart';
+import 'package:vibo_app/features/design_tokens/widgets/typography_tokens_section.dart';
 
 class DesignTokenPreviewScreen extends StatelessWidget {
   final VoidCallback onToggleTheme;

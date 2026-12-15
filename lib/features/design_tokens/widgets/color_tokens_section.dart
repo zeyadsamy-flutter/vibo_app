@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:vipo_app/core/constants/app_colors.dart';
-import 'package:vipo_app/core/constants/app_dimensions.dart';
+import 'package:vibo_app/core/constants/app_colors.dart';
+import 'package:vibo_app/core/constants/app_dimensions.dart';
 import 'color_swatch_card.dart';
 import 'token_section.dart';
 
