@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vibo_app/core/constants/app_colors.dart';
+import 'package:vibo_app/core/constants/design_tokens/app_colors.dart';
 import 'package:vibo_app/core/theme/shared_theme.dart';
 
 final lightTheme = buildThemeData(
