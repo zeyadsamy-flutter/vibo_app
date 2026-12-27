@@ -4,7 +4,7 @@ import 'package:vibo_app/core/constants/network/api_endpoints.dart';
 class DioClient {
   late final Dio dio;
 
-  DioClient() {
+  DioClient({List<Interceptor> interceptors = const []}) {
     dio = Dio(
       BaseOptions(
         baseUrl: ApiEndpoints.baseUrl,
@@ -13,5 +13,6 @@ class DioClient {
         sendTimeout: const Duration(seconds: 15),
       ),
     );
+    dio.interceptors.addAll(interceptors);
   }
 }
