@@ -9,6 +9,7 @@ environment:
   sdk: ^3.13.5
 
 dependencies:
+  connectivity_plus: ^7.3.2
   cupertino_icons: ^1.0.8
   dio: ^5.11.1
   equatable: ^3.0.0
