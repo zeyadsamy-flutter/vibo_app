@@ -8,6 +8,7 @@ import 'package:vibo_app/features/auth/data/datasources/auth_remote_data_source.
 import 'package:vibo_app/features/auth/data/interceptors/auth_interceptor.dart';
 import 'package:vibo_app/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:vibo_app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:vibo_app/features/auth/presentation/cubit/session/session_cubit.dart';
 
 final GetIt serviceLocator = GetIt.instance;
 
@@ -41,4 +42,6 @@ void setupDi() {
       serviceLocator<AuthRemoteDataSource>(),
     ),
   );
+
+  serviceLocator.registerLazySingleton<SessionCubit>(() => SessionCubit());
 }
