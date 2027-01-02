@@ -47,6 +47,10 @@ class AppErrorHandler {
         return _handleBadResponse(error.response);
 
       case DioExceptionType.unknown:
+        if (error.error is CacheException) {
+          final cacheError = error.error as CacheException;
+          return AppErrorModel.cacheError(cacheError.message);
+        }
         return AppErrorModel.defaultError();
     }
   }

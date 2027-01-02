@@ -10,7 +10,7 @@ class AuthLocalDataSource {
       CacheHelper.setData(key: AuthConfig.onboardingSeen, value: true);
 
   Future<String?> readToken() =>
-      SecureStorageHelper.getSecureData(key: AuthConfig.  tokenStorageKey);
+      SecureStorageHelper.getSecureData(key: AuthConfig.tokenStorageKey);
 
   bool readGuestFlag() =>
       CacheHelper.getBool(key: AuthConfig.guestFlag) ?? false;

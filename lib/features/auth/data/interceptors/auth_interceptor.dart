@@ -14,11 +14,14 @@ class AuthInterceptor extends Interceptor {
   ) async {
     if (options.extra['auth'] != true) return handler.next(options);
 
-    final token = await _local.readToken();
-    if (token != null && token.isNotEmpty) {
-      options.headers[AuthConfig.tokenHeader] = token;
+    try {
+      final token = await _local.readToken();
+      if (token != null && token.isNotEmpty) {
+        options.headers[AuthConfig.tokenHeader] = token;
+      }
+      handler.next(options);
+    } catch (e) {
+      handler.reject(DioException(requestOptions: options, error: e));
     }
-
-    handler.next(options);
   }
 }
