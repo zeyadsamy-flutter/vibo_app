@@ -1,4 +1,4 @@
-enum ApiErrorType {
+enum AppErrorType {
   noInternet,
   timeout,
   badRequest,
@@ -8,23 +8,24 @@ enum ApiErrorType {
   serverError,
   cancel,
   unknown,
-  conflict
+  conflict,
 }
 
-class ApiErrorModel {
+class AppErrorModel {
   final String message;
   final int? statusCode;
-  final ApiErrorType errorType;
-  const ApiErrorModel({
+  final AppErrorType errorType;
+
+  const AppErrorModel({
     required this.message,
     required this.errorType,
     this.statusCode,
   });
 
-  factory ApiErrorModel.defaultError([String? customMessage]) {
-    return ApiErrorModel(
+  factory AppErrorModel.defaultError([String? customMessage]) {
+    return AppErrorModel(
       message: customMessage ?? 'حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى.',
-      errorType: ApiErrorType.unknown,
+      errorType: AppErrorType.unknown,
     );
   }
 }

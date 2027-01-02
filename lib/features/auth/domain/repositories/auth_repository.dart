@@ -1,10 +1,10 @@
-import 'package:vibo_app/core/error/api_result.dart';
+import 'package:vibo_app/core/error/result.dart';
 
 abstract interface class AuthRepository {
-  Future<ApiResult<bool>> isOnboardingSeen();
-  Future<ApiResult<bool>> markOnboardingSeen();
-  Future<ApiResult<String?>> readToken();
-  Future<ApiResult<bool>> readGuestFlag();
-  Future<ApiResult<bool>> clearToken();
-  Future<ApiResult<bool>> verifyToken();
+  Future<Result<bool>> isOnboardingSeen();
+  Future<Result<bool>> markOnboardingSeen();
+  Future<Result<String?>> readToken();
+  Future<Result<bool>> readGuestFlag();
+  Future<Result<bool>> clearToken();
+  Future<Result<bool>> verifyToken();
 }

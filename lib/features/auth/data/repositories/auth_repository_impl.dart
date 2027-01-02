@@ -1,6 +1,6 @@
-import 'package:vibo_app/core/error/api_error_handler.dart';
-import 'package:vibo_app/core/error/api_error_model.dart';
-import 'package:vibo_app/core/error/api_result.dart';
+import 'package:vibo_app/core/error/app_error_handler.dart';
+import 'package:vibo_app/core/error/app_error_model.dart';
+import 'package:vibo_app/core/error/result.dart';
 import 'package:vibo_app/features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:vibo_app/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:vibo_app/features/auth/domain/repositories/auth_repository.dart';
@@ -12,47 +12,47 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remote;
 
   @override
-  Future<ApiResult<bool>> isOnboardingSeen() =>
+  Future<Result<bool>> isOnboardingSeen() =>
       _guard(() async => _local.isOnboardingSeen());
 
   @override
-  Future<ApiResult<bool>> markOnboardingSeen() => _guard(() async {
+  Future<Result<bool>> markOnboardingSeen() => _guard(() async {
     await _local.markOnboardingSeen();
     return true;
   });
 
   @override
-  Future<ApiResult<String?>> readToken() => _guard(() => _local.readToken());
+  Future<Result<String?>> readToken() => _guard(() => _local.readToken());
 
   @override
-  Future<ApiResult<bool>> readGuestFlag() =>
+  Future<Result<bool>> readGuestFlag() =>
       _guard(() async => _local.readGuestFlag());
 
   @override
-  Future<ApiResult<bool>> clearToken() => _guard(() async {
+  Future<Result<bool>> clearToken() => _guard(() async {
     await _local.clearToken();
     return true;
   });
 
   @override
-  Future<ApiResult<bool>> verifyToken() async {
+  Future<Result<bool>> verifyToken() async {
     try {
       await _remote.verifyToken();
-      return const ApiResult.success(true);
+      return const Result.success(true);
     } catch (e) {
-      final error = ApiErrorHandler.handle(e);
-      if (error.errorType == ApiErrorType.unauthorized) {
-        return const ApiResult.success(false);
+      final error = AppErrorHandler.handle(e);
+      if (error.errorType == AppErrorType.unauthorized) {
+        return const Result.success(false);
       }
-      return ApiResult.error(error);
+      return Result.error(error);
     }
   }
 
-  Future<ApiResult<T>> _guard<T>(Future<T> Function() action) async {
+  Future<Result<T>> _guard<T>(Future<T> Function() action) async {
     try {
-      return ApiResult.success(await action());
+      return Result.success(await action());
     } catch (e) {
-      return ApiResult.error(ApiErrorHandler.handle(e));
+      return Result.error(AppErrorHandler.handle(e));
     }
   }
 }

@@ -1,55 +1,54 @@
 import 'package:dio/dio.dart';
+import 'package:vibo_app/core/error/app_error_model.dart';
 
-import 'api_error_model.dart';
-
-class ApiErrorHandler {
-  static ApiErrorModel handle(dynamic error) {
+class AppErrorHandler {
+  static AppErrorModel handle(dynamic error) {
     if (error is DioException) {
       return _handleDioException(error);
     } else {
-      return ApiErrorModel.defaultError();
+      return AppErrorModel.defaultError();
     }
   }
 
-  static ApiErrorModel _handleDioException(DioException error) {
+  static AppErrorModel _handleDioException(DioException error) {
     switch (error.type) {
       case DioExceptionType.connectionError:
-        return const ApiErrorModel(
+        return const AppErrorModel(
           message: 'No internet connection. Please check your network.',
-          errorType: ApiErrorType.noInternet,
+          errorType: AppErrorType.noInternet,
         );
 
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
       case DioExceptionType.transformTimeout:
-        return const ApiErrorModel(
+        return const AppErrorModel(
           message:
               'Connection to the server timed out. Please try again later.',
-          errorType: ApiErrorType.timeout,
+          errorType: AppErrorType.timeout,
         );
 
       case DioExceptionType.cancel:
-        return const ApiErrorModel(
+        return const AppErrorModel(
           message: 'Request was cancelled.',
-          errorType: ApiErrorType.cancel,
+          errorType: AppErrorType.cancel,
         );
 
       case DioExceptionType.badCertificate:
-        return const ApiErrorModel(
+        return const AppErrorModel(
           message: 'Invalid security certificate.',
-          errorType: ApiErrorType.unknown,
+          errorType: AppErrorType.unknown,
         );
 
       case DioExceptionType.badResponse:
         return _handleBadResponse(error.response);
 
       case DioExceptionType.unknown:
-        return ApiErrorModel.defaultError();
+        return AppErrorModel.defaultError();
     }
   }
 
-  static ApiErrorModel _handleBadResponse(Response? response) {
+  static AppErrorModel _handleBadResponse(Response? response) {
     final statusCode = response?.statusCode;
     final data = response?.data;
 
@@ -64,49 +63,49 @@ class ApiErrorHandler {
 
     switch (statusCode) {
       case 400:
-        return ApiErrorModel(
+        return AppErrorModel(
           message: serverMessage,
           statusCode: statusCode,
-          errorType: ApiErrorType.badRequest,
+          errorType: AppErrorType.badRequest,
         );
       case 401:
-        return ApiErrorModel(
+        return AppErrorModel(
           message: serverMessage,
           statusCode: statusCode,
-          errorType: ApiErrorType.unauthorized,
+          errorType: AppErrorType.unauthorized,
         );
       case 403:
-        return ApiErrorModel(
+        return AppErrorModel(
           message: serverMessage,
           statusCode: statusCode,
-          errorType: ApiErrorType.forbidden,
+          errorType: AppErrorType.forbidden,
         );
       case 404:
-        return ApiErrorModel(
+        return AppErrorModel(
           message: 'The requested content was not found.',
           statusCode: statusCode,
-          errorType: ApiErrorType.notFound,
+          errorType: AppErrorType.notFound,
         );
       case 409:
-        return ApiErrorModel(
+        return AppErrorModel(
           message: serverMessage,
-          errorType: ApiErrorType.conflict,
+          errorType: AppErrorType.conflict,
           statusCode: statusCode,
         );
       case 500:
       case 502:
       case 503:
-        return ApiErrorModel(
+        return AppErrorModel(
           message:
               'The server is temporarily unavailable. Please try again later.',
           statusCode: statusCode,
-          errorType: ApiErrorType.serverError,
+          errorType: AppErrorType.serverError,
         );
       default:
-        return ApiErrorModel(
+        return AppErrorModel(
           message: serverMessage,
           statusCode: statusCode,
-          errorType: ApiErrorType.unknown,
+          errorType: AppErrorType.unknown,
         );
     }
   }
