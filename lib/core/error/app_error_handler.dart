@@ -1,10 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:vibo_app/core/error/app_error_model.dart';
+import 'package:vibo_app/core/error/cache_exception.dart';
 
 class AppErrorHandler {
   static AppErrorModel handle(dynamic error) {
     if (error is DioException) {
       return _handleDioException(error);
+    } else if (error is CacheException) {
+      return AppErrorModel.cacheError(error.message);
     } else {
       return AppErrorModel.defaultError();
     }

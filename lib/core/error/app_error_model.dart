@@ -9,6 +9,7 @@ enum AppErrorType {
   cancel,
   unknown,
   conflict,
+  cacheError,
 }
 
 class AppErrorModel {
@@ -24,8 +25,15 @@ class AppErrorModel {
 
   factory AppErrorModel.defaultError([String? customMessage]) {
     return AppErrorModel(
-      message: customMessage ?? 'حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى.',
+      message: customMessage ?? 'An unexpected error occurred. Please try again.',
       errorType: AppErrorType.unknown,
+    );
+  }
+
+  factory AppErrorModel.cacheError([String? customMessage]) {
+    return AppErrorModel(
+      message: customMessage ?? 'Failed to access local storage.',
+      errorType: AppErrorType.cacheError,
     );
   }
 }
